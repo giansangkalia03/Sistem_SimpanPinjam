@@ -32,6 +32,12 @@ python ui_app.py
 
 `python test1.py` membuka antarmuka grafis. `python test1.py --cli` menjalankan mode terminal.
 
+Jalankan unit test:
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
 ## Struktur file
 
 | File | Fungsi |
