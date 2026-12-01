@@ -55,6 +55,7 @@ python -m unittest discover -s tests -v
 | `scripts/verify_links.py` | Pemeriksa tautan Markdown. |
 | `tests/` | Unit test logika bisnis. |
 | `.github/workflows/check.yml` | CI untuk verifier dan test. |
+| `LICENSE` | Lisensi MIT. |
 | `referensi/` | Dokumen PDF referensi bisnis. |
 | `arsip/screening program.txt` | Prototipe lama, bukan kode aktif. |
 

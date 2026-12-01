@@ -136,7 +136,7 @@ Expected: exit code `1`, dua baris error. Hapus file uji setelahnya.
 | F3 | Folder `D:\Sistem_SimpanPinjam\program_sp01` adalah salinan ganda. | Open |
 | F4 | Belum ada unit test otomatis untuk logika bisnis. | Closed: 29 test di `tests/`. |
 | F5 | Belum ada GitHub Actions. | Closed: `.github/workflows/check.yml`. |
-| F6 | Belum ada LICENSE. | Open |
+| F6 | Belum ada LICENSE. | Closed: MIT, `LICENSE`. |
 | F7 | Logika keputusan diduplikasi di GUI dan CLI. | Closed di `c4df2b5`. |
 | F8 | Parser rupiah diduplikasi di GUI dan CLI. | Closed di `67abf57`. |
 | F9 | README mengklaim terhubung ke BI Checking. | Closed: diklarifikasi. |
