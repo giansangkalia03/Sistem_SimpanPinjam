@@ -1,0 +1,132 @@
+class Kredit:
+    def __init__(self, riwayat_pembayaran, rasio_utang, stabilitas_pekerjaan, validasi_kontak):
+        self.riwayat_pembayaran = riwayat_pembayaran
+        self.rasio_utang = rasio_utang
+        self.stabilitas_pekerjaan = stabilitas_pekerjaan
+        self.validasi_kontak = validasi_kontak
+
+    def hitung_skor(self):
+        skor = (self.riwayat_pembayaran +
+                self.rasio_utang +
+                self.stabilitas_pekerjaan +
+                self.validasi_kontak)
+        return skor
+
+    def keputusan_pinjaman(self):
+        skor = self.hitung_skor()
+        if skor >= 85:
+            pinjaman = 6_000_000
+            return f"Total Skor: {skor:.2f} (Sangat Layak) -> Pinjaman penuh disetujui. Jumlah pinjaman: Rp{pinjaman:,}."
+        elif 70 <= skor < 85:
+            # Menghitung pinjaman berdasarkan rentang 50%-70% dari Rp6.000.000
+            pinjaman = round(((skor - 70) / 15) * 6_000_000 * 0.5 + 3_000_000)  # Menghitung jumlah pinjaman dari 50%-70%
+            return f"Total Skor: {skor:.2f} (Cukup Layak) -> Pinjaman terbatas disetujui. Jumlah pinjaman: Rp{pinjaman:,}."
+        else:
+            return f"Total Skor: {skor:.2f} (Tidak Layak) -> Pinjaman ditolak. Jumlah pinjaman: Rp0."
+
+    def ringkasan_data(self):
+        return (
+            f"Data Nasabah:\n"
+            f"- Riwayat Pembayaran: {self.riwayat_pembayaran}/50\n"
+            f"- Rasio Utang: {self.rasio_utang}/30\n"
+            f"- Stabilitas Pekerjaan: {self.stabilitas_pekerjaan}/15\n"
+            f"- Validasi Kontak: {self.validasi_kontak}/5\n"
+        )
+
+
+def evaluasi_riwayat_pembayaran():
+    print("\nEvaluasi Riwayat Pembayaran:")
+    print("1. Tidak pernah menunggak -> 50 poin")
+    print("2. Pernah terlambat 1–2 kali -> 30 poin")
+    print("3. Sering menunggak -> 10 poin")
+    pilihan = input("Pilih kategori riwayat pembayaran (1/2/3): ").strip()
+    if pilihan == "1":
+        return 50
+    elif pilihan == "2":
+        return 30
+    elif pilihan == "3":
+        return 10
+    else:
+        print("Input tidak valid. Menggunakan skor default: 0.")
+        return 0
+
+
+def evaluasi_rasio_utang():
+    print("\nEvaluasi Rasio Utang:")
+    print("<30% -> 30 poin")
+    print("30%-50% -> 20 poin")
+    print(">50% -> 10 poin")
+    try:
+        rasio = float(input("Masukkan rasio utang terhadap pendapatan (dalam %): "))
+        if rasio < 30:
+            return 30
+        elif 30 <= rasio <= 50:
+            return 20
+        else:
+            return 10
+    except ValueError:
+        print("Input tidak valid. Menggunakan skor default: 0.")
+        return 0
+
+
+def evaluasi_stabilitas_pekerjaan():
+    print("\nEvaluasi Stabilitas Pekerjaan:")
+    print("1. Pekerjaan tetap/usaha stabil >2 tahun -> 15 poin")
+    print("2. Pekerjaan kontrak/usaha baru -> 10 poin")
+    print("3. Tidak ada penghasilan tetap -> 5 poin")
+    pilihan = input("Pilih kategori stabilitas pekerjaan (1/2/3): ").strip()
+    if pilihan == "1":
+        return 15
+    elif pilihan == "2":
+        return 10
+    elif pilihan == "3":
+        return 5
+    else:
+        print("Input tidak valid. Menggunakan skor default: 0.")
+        return 0
+
+
+def evaluasi_validasi_kontak():
+    print("\nEvaluasi Validasi Kontak:")
+    print("1. Semua kontak valid dan mendukung -> 5 poin")
+    print("2. Kontak valid tetapi tidak mendukung -> 3 poin")
+    print("3. Kontak tidak valid atau sulit dihubungi -> 0 poin")
+    pilihan = input("Pilih kategori validasi kontak (1/2/3): ").strip()
+    if pilihan == "1":
+        return 5
+    elif pilihan == "2":
+        return 3
+    elif pilihan == "3":
+        return 0
+    else:
+        print("Input tidak valid. Menggunakan skor default: 0.")
+        return 0
+
+
+def input_data_kredit():
+    print("\n=== Masukkan data untuk penilaian kredit nasabah ===")
+    riwayat_pembayaran = evaluasi_riwayat_pembayaran()
+    rasio_utang = evaluasi_rasio_utang()
+    stabilitas_pekerjaan = evaluasi_stabilitas_pekerjaan()
+    validasi_kontak = evaluasi_validasi_kontak()
+
+    return Kredit(riwayat_pembayaran, rasio_utang, stabilitas_pekerjaan, validasi_kontak)
+
+
+def main():
+    print("=== Sistem Penilaian Kredit ===")
+    while True:
+        nasabah = input_data_kredit()
+        print("\n=== Hasil Penilaian ===")
+        print(nasabah.ringkasan_data())
+        print(nasabah.keputusan_pinjaman())
+
+        ulang = input("\nApakah Anda ingin menilai nasabah lain? (y/n): ").strip().lower()
+        if ulang != 'y':
+            print("\nTerima kasih telah menggunakan sistem penilaian kredit!")
+            break
+
+
+# Program Utama
+if __name__ == "__main__":
+    main()
