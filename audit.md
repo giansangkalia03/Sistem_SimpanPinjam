@@ -133,7 +133,7 @@ Expected: exit code `1`, dua baris error. Hapus file uji setelahnya.
 | :--- | :--- | :--- |
 | F1 | `ARSITEKTUR_SISTEM.md` dan `README.md` menyebut bunga 15%/20%, padahal kode punya 5%/10%/15%/20%. | Closed di `67abf57` lanjutan docs. |
 | F2 | `screening program.txt` berisi kode prototipe lama. | Closed: dipindah ke `arsip/`. |
-| F3 | Folder `D:\Sistem_SimpanPinjam\program_sp01` adalah salinan ganda. | Open |
+| F3 | Folder `D:\Sistem_SimpanPinjam\program_sp01` adalah salinan ganda. | Closed: ditandai `README-ARSIP.md`, kode disinkronkan. |
 | F4 | Belum ada unit test otomatis untuk logika bisnis. | Closed: 29 test di `tests/`. |
 | F5 | Belum ada GitHub Actions. | Closed: `.github/workflows/check.yml`. |
 | F6 | Belum ada LICENSE. | Closed: MIT, `LICENSE`. |
