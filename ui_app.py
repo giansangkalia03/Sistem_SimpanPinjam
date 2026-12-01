@@ -3,6 +3,7 @@ from tkinter import messagebox, ttk
 
 from evaluasi import hitung_skor_rasio_utang
 from kredit import Kredit
+from utils import parse_rupiah
 
 
 RIWAYAT_OPTIONS = {
@@ -332,24 +333,15 @@ class AplikasiKredit(tk.Tk):
         lbl_nilai.pack(anchor="w", pady=(2, 0))
         return lbl_nilai
 
-    def _parse_rupiah(self, raw_value, field_name, allow_zero=True):
-        cleaned = raw_value.replace(".", "").replace(",", "").strip()
-        if not cleaned:
-            raise ValueError(f"{field_name} harus diisi.")
-        nilai = float(cleaned)
-        if nilai < 0 or (not allow_zero and nilai == 0):
-            raise ValueError(f"{field_name} harus lebih besar dari 0.")
-        return round(nilai)
-
     def _proses_evaluasi(self):
         try:
             nama = self.entry_nama.get_value().strip() or "Peminjam"
-            pendapatan = self._parse_rupiah(
+            pendapatan = parse_rupiah(
                 self.entry_pendapatan.get_value(), "Gaji / Penghasilan per Bulan", allow_zero=False
             )
             cicilan_raw = self.entry_cicilan.get_value().strip() or "0"
-            cicilan = self._parse_rupiah(cicilan_raw, "Cicilan Utang Lain saat Ini", allow_zero=True)
-            permintaan = self._parse_rupiah(
+            cicilan = parse_rupiah(cicilan_raw, "Cicilan Utang Lain saat Ini", allow_zero=True)
+            permintaan = parse_rupiah(
                 self.entry_permintaan.get_value(), "Jumlah Uang yang Ingin Dipinjam", allow_zero=False
             )
         except ValueError as err:

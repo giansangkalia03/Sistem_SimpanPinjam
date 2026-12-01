@@ -1,15 +1,33 @@
+def parse_rupiah(raw_value, field_name="Nilai", allow_zero=True):
+    """Mengubah teks rupiah menjadi integer. Satu parser untuk CLI dan GUI."""
+    cleaned = str(raw_value).replace(".", "").replace(",", "").strip()
+    if not cleaned:
+        raise ValueError(f"{field_name} harus diisi.")
+    try:
+        nilai = float(cleaned)
+    except ValueError:
+        raise ValueError(f"{field_name} harus berupa angka yang valid.") from None
+    if nilai < 0:
+        raise ValueError(f"{field_name} tidak boleh negatif.")
+    if not allow_zero and nilai == 0:
+        raise ValueError(f"{field_name} harus lebih besar dari 0.")
+    return round(nilai)
+
+
 def input_angka_valid(prompt, min_val=0.0, allow_zero=True):
     """Meminta input numerik dengan validasi batas minimum."""
     while True:
+        cleaned = input(prompt).strip()
         try:
-            nilai = float(input(prompt).replace(".", "").replace(",", "").strip())
-            if nilai < min_val or (not allow_zero and nilai == 0):
-                batas = f"> {min_val}" if not allow_zero else f">= {min_val}"
-                print(f"Input tidak valid. Nilai harus {batas}.")
-                continue
-            return nilai
-        except ValueError:
-            print("Input harus berupa angka yang valid.")
+            nilai = parse_rupiah(cleaned, "Input", allow_zero=allow_zero)
+        except ValueError as err:
+            print(str(err))
+            continue
+        if nilai < min_val:
+            batas = f"> {min_val}"
+            print(f"Input tidak valid. Nilai harus {batas}.")
+            continue
+        return nilai
 
 
 def pilih_opsi(judul, opsi_list, mapping, default_skor=0):
