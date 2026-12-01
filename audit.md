@@ -131,12 +131,15 @@ Expected: exit code `1`, dua baris error. Hapus file uji setelahnya.
 
 | ID | Temuan | Status |
 | :--- | :--- | :--- |
-| F1 | `ARSITEKTUR_SISTEM.md` dan `README.md` menyebut bunga 15%/20%, padahal kode punya 5%/10%/15%/20%. | Open |
-| F2 | `screening program.txt` berisi kode prototipe lama. | Open |
+| F1 | `ARSITEKTUR_SISTEM.md` dan `README.md` menyebut bunga 15%/20%, padahal kode punya 5%/10%/15%/20%. | Closed di `67abf57` lanjutan docs. |
+| F2 | `screening program.txt` berisi kode prototipe lama. | Closed: dipindah ke `arsip/`. |
 | F3 | Folder `D:\Sistem_SimpanPinjam\program_sp01` adalah salinan ganda. | Open |
 | F4 | Belum ada unit test otomatis untuk logika bisnis. | Open |
 | F5 | Belum ada GitHub Actions. | Open |
 | F6 | Belum ada LICENSE. | Open |
+| F7 | Logika keputusan diduplikasi di GUI dan CLI. | Closed di `c4df2b5`. |
+| F8 | Parser rupiah diduplikasi di GUI dan CLI. | Closed di `67abf57`. |
+| F9 | README mengklaim terhubung ke BI Checking. | Closed: diklarifikasi. |
 
 Tutup temuan dengan mengubah status menjadi `Closed` dan sebut commit yang menyelesaikannya.
 

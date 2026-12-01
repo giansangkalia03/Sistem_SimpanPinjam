@@ -1,3 +1,6 @@
+ARSIP - prototipe lama. Bukan kode aktif.
+Kode aktif ada di kredit.py. Lihat PRD.md untuk aturan terkini.
+
 class Kredit:
     def __init__(self, riwayat_pembayaran, rasio_utang, stabilitas_pekerjaan, validasi_kontak):
         self.riwayat_pembayaran = riwayat_pembayaran

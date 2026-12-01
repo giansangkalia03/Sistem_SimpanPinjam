@@ -1,14 +1,16 @@
 # Sistem_SimpanPinjam
 
-ini merupakan sistem rekomendasi pinjaman uang berdasarkan score kredit BI CHECK
+ini merupakan sistem rekomendasi pinjaman uang berdasarkan penilaian kredit internal.
 
 Aplikasi desktop berbasis Tkinter untuk screening kredit, perhitungan Debt-to-Income Ratio (DTI), dan simulasi pinjaman modal.
+
+Sistem ini tidak terhubung ke BI Checking. Skor dihitung dari input yang dimasukkan petugas.
 
 ## Fitur
 
 - Skor kelayakan 0-100: riwayat pembayaran (50), rasio utang (30), stabilitas pekerjaan (15), validasi kontak (5).
 - Batas cicilan aman 40% dari pendapatan bulanan.
-- Simulasi bunga 15% / 20% per bulan dan angsuran harian / mingguan / bulanan.
+- Simulasi bunga 5% / 10% / 15% (standar) / 20% per bulan dan angsuran harian / mingguan / bulanan.
 - Dana talangan / jaminan 10% dari pinjaman.
 - Grafik pembagian gaji dan grafik penilaian 4 aspek.
 
@@ -39,9 +41,14 @@ python ui_app.py
 | `evaluasi.py` | Input data, perhitungan DTI, dan skoring. |
 | `kredit.py` | Logika keputusan dan simulasi pinjaman. |
 | `utils.py` | Helper validasi input. |
+| `PRD.md` | Product requirements dan aturan bisnis. |
+| `AGENTS.md` | Pedoman kerja agen dan developer. |
+| `audit.md` | Prosedur audit repository. |
+| `SCALABLE.md` | Arah dan batas skalabilitas. |
 | `ARSITEKTUR_SISTEM.md` | Dokumentasi arsitektur dan alur keputusan. |
+| `scripts/verify_links.py` | Pemeriksa tautan Markdown. |
 | `referensi/` | Dokumen PDF referensi bisnis. |
-| `screening program.txt` | Catatan program. |
+| `arsip/screening program.txt` | Prototipe lama, bukan kode aktif. |
 
 ## Catatan
 

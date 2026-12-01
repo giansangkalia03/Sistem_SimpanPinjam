@@ -10,7 +10,7 @@ Sistem ini berfungsi sebagai **alat screening dan scoring kredit cepat** (*Autom
 1. Mengevaluasi kelayakan calon nasabah secara objektif menggunakan 4 faktor berbobot (total 100 poin).
 2. Menghitung **Debt-to-Income Ratio (DTI)** otomatis dari pendapatan dan cicilan eksisting.
 3. Menentukan plafon pinjaman yang disetujui berdasarkan skor kelayakan sekaligus membatasinya agar total cicilan tidak melebihi **40% pendapatan bulanan**.
-4. Menyediakan simulasi **bunga bulanan (15% / 20%)**, **angsuran (harian / mingguan / bulanan)**, dan **dana talangan/jaminan (10%)**.
+4. Menyediakan simulasi **bunga bulanan (5% / 10% / 15% standar / 20%)**, **angsuran (harian / mingguan / bulanan)**, dan **dana talangan/jaminan (10%)**.
 
 ---
 
@@ -29,7 +29,7 @@ flowchart LR
 
 ### A. Lapisan Input & Utilitas ([utils.py](utils.py) & [evaluasi.py](evaluasi.py))
 - `input_angka_valid()` & `pilih_opsi()` di [utils.py](utils.py): validasi input numerik serta helper menu kategori berbobot.
-- `input_data_kredit()` & `pilih_skema_bunga_dan_angsuran()` di [evaluasi.py](evaluasi.py): mengumpulkan data finansial, pilihan bunga (`15%`/`20%`), dan frekuensi angsuran (`harian`/`mingguan`/`bulanan`).
+- `input_data_kredit()` & `pilih_skema_bunga_dan_angsuran()` di [evaluasi.py](evaluasi.py): mengumpulkan data finansial, pilihan bunga (`5%`/`10%`/`15%`/`20%`), dan frekuensi angsuran (`harian`/`mingguan`/`bulanan`).
 - Evaluator faktor risiko di [evaluasi.py](evaluasi.py):
   - `evaluasi_riwayat_pembayaran()` (bobot **50%**)
   - `hitung_skor_rasio_utang()` (bobot **30%**)
@@ -78,7 +78,7 @@ flowchart TD
 
 ## 4. Matriks Kesesuaian dengan Dokumen Referensi
 
-| Aspek Bisnis | Ketentuan pada Referensi | Implementasi di `test1.py` |
+| Aspek Bisnis | Ketentuan pada Referensi | Implementasi |
 | :--- | :--- | :--- |
 | **Faktor Riwayat Pembayaran** | Bobot 50% (50 / 30 / 10 poin) | `evaluasi_riwayat_pembayaran()` |
 | **Faktor Rasio Utang (DTI)** | Bobot 30% (`Cicilan / Pendapatan × 100%`; `<30%`: 30, `30–50%`: 20, `>50%`: 10) | `hitung_skor_rasio_utang()` |
