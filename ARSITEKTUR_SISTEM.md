@@ -1,6 +1,6 @@
 # Arsitektur Sistem Penilaian Kredit & Simulasi Pinjaman Modal
 
-Dokumen ini menjelaskan arsitektur sistem modular aplikasi desktop yang terdiri dari [test1.py](file:///d:/Sistem_SimpanPinjam/program_sp01/test1.py), [ui_app.py](file:///d:/Sistem_SimpanPinjam/program_sp01/ui_app.py), [evaluasi.py](file:///d:/Sistem_SimpanPinjam/program_sp01/evaluasi.py), [kredit.py](file:///d:/Sistem_SimpanPinjam/program_sp01/kredit.py), dan [utils.py](file:///d:/Sistem_SimpanPinjam/program_sp01/utils.py), yang diselaraskan dengan referensi bisnis pada [Rangkuman Sistem Pinjaman Modal.pdf](file:///d:/Sistem_SimpanPinjam/program_sp01/referensi/Rangkuman%20Sistem%20Pinjaman%20Modal.pdf) dan [SISTEM BISNIS PIJAMAN MODAL LENGKAP.pdf](file:///d:/Sistem_SimpanPinjam/program_sp01/referensi/SISTEM%20BISNIS%20PIJAMAN%20MODAL%20LENGKAP.pdf).
+Dokumen ini menjelaskan arsitektur sistem modular aplikasi desktop yang terdiri dari [test1.py](test1.py), [ui_app.py](ui_app.py), [evaluasi.py](evaluasi.py), [kredit.py](kredit.py), dan [utils.py](utils.py), yang diselaraskan dengan referensi bisnis pada [Rangkuman Sistem Pinjaman Modal.pdf](referensi/Rangkuman%20Sistem%20Pinjaman%20Modal.pdf) dan [SISTEM BISNIS PIJAMAN MODAL LENGKAP.pdf](referensi/SISTEM%20BISNIS%20PIJAMAN%20MODAL%20LENGKAP.pdf).
 
 ---
 
@@ -27,29 +27,29 @@ flowchart LR
     U["utils.py\n(Helper CLI)"] --> E
 ```
 
-### A. Lapisan Input & Utilitas ([utils.py](file:///d:/Sistem_SimpanPinjam/program_sp01/utils.py) & [evaluasi.py](file:///d:/Sistem_SimpanPinjam/program_sp01/evaluasi.py))
-- `input_angka_valid()` & `pilih_opsi()` di [utils.py](file:///d:/Sistem_SimpanPinjam/program_sp01/utils.py): validasi input numerik serta helper menu kategori berbobot.
-- `input_data_kredit()` & `pilih_skema_bunga_dan_angsuran()` di [evaluasi.py](file:///d:/Sistem_SimpanPinjam/program_sp01/evaluasi.py): mengumpulkan data finansial, pilihan bunga (`15%`/`20%`), dan frekuensi angsuran (`harian`/`mingguan`/`bulanan`).
-- Evaluator faktor risiko di [evaluasi.py](file:///d:/Sistem_SimpanPinjam/program_sp01/evaluasi.py):
+### A. Lapisan Input & Utilitas ([utils.py](utils.py) & [evaluasi.py](evaluasi.py))
+- `input_angka_valid()` & `pilih_opsi()` di [utils.py](utils.py): validasi input numerik serta helper menu kategori berbobot.
+- `input_data_kredit()` & `pilih_skema_bunga_dan_angsuran()` di [evaluasi.py](evaluasi.py): mengumpulkan data finansial, pilihan bunga (`15%`/`20%`), dan frekuensi angsuran (`harian`/`mingguan`/`bulanan`).
+- Evaluator faktor risiko di [evaluasi.py](evaluasi.py):
   - `evaluasi_riwayat_pembayaran()` (bobot **50%**)
   - `hitung_skor_rasio_utang()` (bobot **30%**)
   - `evaluasi_stabilitas_pekerjaan()` (bobot **15%**)
   - `evaluasi_validasi_kontak()` (bobot **5%**)
 
-### B. Lapisan Logika Bisnis ([kredit.py](file:///d:/Sistem_SimpanPinjam/program_sp01/kredit.py) — `class Kredit`)
+### B. Lapisan Logika Bisnis ([kredit.py](kredit.py) — `class Kredit`)
 - `hitung_skor()`: Menjumlahkan keempat skor faktor menjadi total skor `0–100`.
 - `batas_cicilan_maksimal()`: Menghitung batas cicilan aman sebesar `40% × Pendapatan Bulanan`.
 - `pinjaman_maksimal_kemampuan()`: Menghitung batas modal pinjaman aman menggunakan rumus referensi:
   $$\text{Pinjaman Maksimal} = \frac{\max(0,\; \text{Batas Cicilan 40\%} - \text{Cicilan Eksisting})}{1 + \text{Bunga Bulanan}}$$
 - `keputusan_pinjaman()`: Menggabungkan hasil skor kelayakan dengan batas kemampuan bayar (DTI), lalu menghitung bunga, total pengembalian, estimasi angsuran, dan dana talangan 10%.
 
-### C. Lapisan Antarmuka Desktop & Visualisasi ([ui_app.py](file:///d:/Sistem_SimpanPinjam/program_sp01/ui_app.py) & [test1.py](file:///d:/Sistem_SimpanPinjam/program_sp01/test1.py))
-- [ui_app.py](file:///d:/Sistem_SimpanPinjam/program_sp01/ui_app.py) (`AplikasiKredit`): menyediakan antarmuka desktop berbasis **Tkinter/ttk** yang dirancang ramah untuk pengguna awam:
+### C. Lapisan Antarmuka Desktop & Visualisasi ([ui_app.py](ui_app.py) & [test1.py](test1.py))
+- [ui_app.py](ui_app.py) (`AplikasiKredit`): menyediakan antarmuka desktop berbasis **Tkinter/ttk** yang dirancang ramah untuk pengguna awam:
   - Menggunakan istilah sehari-hari (tanpa jargon teknis seperti *DTI* atau *bobot skoring*).
   - Kartu metrik ringkas (Pinjaman Disetujui, Cicilan per Periode, Total Pengembalian, Jaminan/Talangan 10%) dan penjelasan alasan keputusan dalam bahasa sederhana.
   - **Grafik Pembagian Gaji & Batas Aman 40%** (`tk.Canvas`): memvisualisasikan porsi Cicilan Lama, Cicilan Baru, dan Sisa Gaji terhadap garis batas aman 40%.
   - **Grafik Penilaian 4 Aspek Peminjam** (`tk.Canvas`): diagram batang berwarna (hijau/kuning/merah) untuk Kebiasaan Bayar, Beban Utang, Pekerjaan, dan Kejelasan Kontak.
-- [test1.py](file:///d:/Sistem_SimpanPinjam/program_sp01/test1.py): menjalankan GUI desktop secara default (`python test1.py`) atau mode terminal jika dijalankan dengan `python test1.py --cli`.
+- [test1.py](test1.py): menjalankan GUI desktop secara default (`python test1.py`) atau mode terminal jika dijalankan dengan `python test1.py --cli`.
 
 ---
 

@@ -46,3 +46,13 @@ python ui_app.py
 ## Catatan
 
 Data nasabah tidak disimpan ke disk. Data hanya dipakai selama sesi aplikasi berjalan.
+
+## Maintenance
+
+Sebelum commit, periksa tautan dokumentasi:
+
+```powershell
+python scripts/verify_links.py
+```
+
+Skrip ini menolak tautan absolut `file:` dan tautan relatif yang targetnya tidak ada.
