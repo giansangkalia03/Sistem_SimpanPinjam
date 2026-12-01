@@ -53,6 +53,8 @@ python -m unittest discover -s tests -v
 | `SCALABLE.md` | Arah dan batas skalabilitas. |
 | `ARSITEKTUR_SISTEM.md` | Dokumentasi arsitektur dan alur keputusan. |
 | `scripts/verify_links.py` | Pemeriksa tautan Markdown. |
+| `tests/` | Unit test logika bisnis. |
+| `.github/workflows/check.yml` | CI untuk verifier dan test. |
 | `referensi/` | Dokumen PDF referensi bisnis. |
 | `arsip/screening program.txt` | Prototipe lama, bukan kode aktif. |
 
