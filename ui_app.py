@@ -399,7 +399,7 @@ class AplikasiKredit(tk.Tk):
             self.badge_status.configure(text=f"DISETUJUI PENUH (Nilai: {skor}/100)", bg="#DCFCE7", fg="#166534")
             penjelasan = (
                 f"Selamat {nama}! Pengajuan disetujui 100% karena kondisi keuangan sehat dan riwayat baik. "
-                f"Bunga {bunga * 100:.0f}% (Rp{hasil['total_bunga']:,})."
+                f"Bunga {nasabah.bunga_bulanan * 100:.0f}% (Rp{hasil['total_bunga']:,})."
             )
         else:
             self.badge_status.configure(text=f"DISETUJUI SEBAGIAN (Nilai: {skor}/100)", bg="#FEF3C7", fg="#92400E")
@@ -410,7 +410,7 @@ class AplikasiKredit(tk.Tk):
             )
             penjelasan = (
                 f"Pengajuan untuk {nama} disetujui sebesar Rp{pinjaman_final:,} ({alasan}). "
-                f"Bunga {bunga * 100:.0f}% (Rp{hasil['total_bunga']:,})."
+                f"Bunga {nasabah.bunga_bulanan * 100:.0f}% (Rp{hasil['total_bunga']:,})."
             )
 
         self.lbl_disetujui.configure(text=f"Rp{pinjaman_final:,}")
