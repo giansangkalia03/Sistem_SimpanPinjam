@@ -16,6 +16,10 @@ def evaluasi_riwayat_pembayaran():
 
 def hitung_skor_rasio_utang(pendapatan_bulanan, cicilan_bulanan):
     """Menghitung rasio utang = (cicilan / pendapatan) * 100% dan mengonversi ke skor."""
+    if pendapatan_bulanan <= 0:
+        raise ValueError("Pendapatan bulanan harus lebih besar dari 0.")
+    if cicilan_bulanan < 0:
+        raise ValueError("Cicilan bulanan tidak boleh negatif.")
     rasio = (cicilan_bulanan / pendapatan_bulanan) * 100
     if rasio < 30:
         skor = 30

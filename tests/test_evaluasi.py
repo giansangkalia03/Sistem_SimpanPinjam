@@ -32,6 +32,14 @@ class TestBatasDTI(unittest.TestCase):
         _, skor = hitung_skor_rasio_utang(10_000_000, 5_000_001)
         self.assertEqual(skor, 10)
 
+    def test_pendapatan_nol_ditolak(self):
+        with self.assertRaises(ValueError):
+            hitung_skor_rasio_utang(0, 1_000_000)
+
+    def test_cicilan_negatif_ditolak(self):
+        with self.assertRaises(ValueError):
+            hitung_skor_rasio_utang(10_000_000, -1)
+
 
 class TestParserRupiah(unittest.TestCase):
     def test_ribuan_titik(self):

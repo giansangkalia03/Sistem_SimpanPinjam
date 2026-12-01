@@ -140,6 +140,7 @@ Expected: exit code `1`, dua baris error. Hapus file uji setelahnya.
 | F7 | Logika keputusan diduplikasi di GUI dan CLI. | Closed di `c4df2b5`. |
 | F8 | Parser rupiah diduplikasi di GUI dan CLI. | Closed di `67abf57`. |
 | F9 | README mengklaim terhubung ke BI Checking. | Closed: diklarifikasi. |
+| F10 | `hitung_skor_rasio_utang` bisa dibagi 0 jika dipanggil langsung. | Closed: guard ditambah. |
 
 Tutup temuan dengan mengubah status menjadi `Closed` dan sebut commit yang menyelesaikannya.
 
