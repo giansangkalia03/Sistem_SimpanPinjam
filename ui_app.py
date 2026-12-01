@@ -377,80 +377,52 @@ class AplikasiKredit(tk.Tk):
             validasi_kontak=skor_kontak,
         )
 
-        skor = nasabah.hitung_skor()
-        maks_kemampuan = nasabah.pinjaman_maksimal_kemampuan()
-
-        if skor >= 85:
-            persentase = 1.0
-            pinjaman_skor = round(permintaan * persentase)
-            pinjaman_final = min(pinjaman_skor, maks_kemampuan)
-        elif 70 <= skor < 85:
-            persentase = 0.50 + ((skor - 70) / 14) * 0.20
-            pinjaman_skor = round(permintaan * persentase)
-            pinjaman_final = min(pinjaman_skor, maks_kemampuan)
-        else:
-            pinjaman_skor = 0
-            pinjaman_final = 0
-
-        if pinjaman_final <= 0:
-            total_bunga = 0
-            total_bayar = 0
-            dana_talangan = 0
-            label_angsuran = "Rp0"
-            cicilan_baru_bulanan = 0
-        else:
-            total_bunga = round(pinjaman_final * bunga)
-            total_bayar = pinjaman_final + total_bunga
-            dana_talangan = round(pinjaman_final * 0.10)
-            cicilan_baru_bulanan = total_bayar
-            if opsi_angsuran == "harian":
-                label_angsuran = f"Rp{round(total_bayar / 30):,}/hari"
-            elif opsi_angsuran == "mingguan":
-                label_angsuran = f"Rp{round(total_bayar / 4):,}/minggu"
-            else:
-                label_angsuran = f"Rp{total_bayar:,}/bulan"
+        # Satu sumber keputusan. GUI dan CLI memakai method yang sama.
+        hasil = nasabah.hitung_hasil()
+        skor = hasil["skor"]
+        pinjaman_final = hasil["pinjaman_final"]
 
         # Update Badge & Penjelasan ramah awam
-        if skor < 70:
+        if hasil["kategori"] == "Tidak Layak":
             self.badge_status.configure(text=f"TIDAK DAPAT DISETUJUI (Nilai: {skor}/100)", bg="#FEE2E2", fg="#991B1B")
             penjelasan = (
                 f"Halo {nama}, nilai kelayakan saat ini ({skor}/100) masih di bawah batas minimal 70. "
                 f"Disarankan mengurangi cicilan utang lain atau memperbaiki riwayat pembayaran."
             )
-        elif pinjaman_final <= 0:
+        elif hasil["keterbatasan_kapasitas"]:
             self.badge_status.configure(text="TIDAK DAPAT DISETUJUI (Cicilan Melebihi Batas)", bg="#FEE2E2", fg="#991B1B")
             penjelasan = (
                 f"Nilai kelayakan baik ({skor}/100), namun cicilan utang saat ini sudah mencapai/melebihi "
-                f"batas aman 40% gaji (Rp{nasabah.batas_cicilan_maksimal():,}/bulan)."
+                f"batas aman 40% gaji (Rp{hasil['batas_cicilan']:,}/bulan)."
             )
-        elif skor >= 85 and pinjaman_final == pinjaman_skor:
+        elif skor >= 85 and not hasil["alasan_kapasitas"]:
             self.badge_status.configure(text=f"DISETUJUI PENUH (Nilai: {skor}/100)", bg="#DCFCE7", fg="#166534")
             penjelasan = (
                 f"Selamat {nama}! Pengajuan disetujui 100% karena kondisi keuangan sehat dan riwayat baik. "
-                f"Bunga {bunga * 100:.0f}% (Rp{total_bunga:,})."
+                f"Bunga {bunga * 100:.0f}% (Rp{hasil['total_bunga']:,})."
             )
         else:
             self.badge_status.configure(text=f"DISETUJUI SEBAGIAN (Nilai: {skor}/100)", bg="#FEF3C7", fg="#92400E")
             alasan = (
                 "nilai kelayakan cukup baik (rentang 70-84)"
-                if pinjaman_final == pinjaman_skor
+                if not hasil["alasan_kapasitas"]
                 else "disesuaikan agar total cicilan tidak melebihi batas aman 40% gaji"
             )
             penjelasan = (
                 f"Pengajuan untuk {nama} disetujui sebesar Rp{pinjaman_final:,} ({alasan}). "
-                f"Bunga {bunga * 100:.0f}% (Rp{total_bunga:,})."
+                f"Bunga {bunga * 100:.0f}% (Rp{hasil['total_bunga']:,})."
             )
 
         self.lbl_disetujui.configure(text=f"Rp{pinjaman_final:,}")
-        self.lbl_angsuran.configure(text=label_angsuran)
-        self.lbl_total_bayar.configure(text=f"Rp{total_bayar:,}")
-        self.lbl_talangan.configure(text=f"Rp{dana_talangan:,}")
+        self.lbl_angsuran.configure(text=hasil["label_angsuran"])
+        self.lbl_total_bayar.configure(text=f"Rp{hasil['total_bayar']:,}")
+        self.lbl_talangan.configure(text=f"Rp{hasil['dana_talangan']:,}")
         self.lbl_penjelasan.configure(text=penjelasan)
 
         self._last_result = {
             "pendapatan": pendapatan,
             "cicilan_lama": cicilan,
-            "cicilan_baru": cicilan_baru_bulanan,
+            "cicilan_baru": hasil["cicilan_baru_bulanan"],
             "skor_riwayat": skor_riwayat,
             "skor_rasio": skor_rasio,
             "skor_stabilitas": skor_stabilitas,

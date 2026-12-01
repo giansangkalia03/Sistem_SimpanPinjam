@@ -53,10 +53,11 @@ class Kredit:
             return f"Rp{round(total_bayar / 4):,}/minggu (4 minggu)"
         return f"Rp{total_bayar:,}/bulan (1 bulan)"
 
-    def keputusan_pinjaman(self):
-        """Menentukan kelayakan, persentase persetujuan, dan simulasi angsuran."""
+    def hitung_hasil(self):
+        """Mengembalikan keputusan sebagai dict. Satu-satunya sumber logika keputusan."""
         skor = self.hitung_skor()
         maks_kemampuan = self.pinjaman_maksimal_kemampuan()
+        batas_cicilan = self.batas_cicilan_maksimal()
 
         if skor >= 85:
             kategori = "Sangat Layak"
@@ -67,39 +68,100 @@ class Kredit:
             persentase = 0.50 + ((skor - 70) / 14) * 0.20
             status = f"Pinjaman terbatas disetujui ({persentase * 100:.1f}% dari permintaan)"
         else:
-            return (
-                f"Total Skor: {skor:.2f}/100 (Tidak Layak) -> Pinjaman ditolak.\n"
-                f"Jumlah pinjaman disetujui: Rp0"
-            )
+            return {
+                "skor": skor,
+                "kategori": "Tidak Layak",
+                "status": "Pinjaman ditolak",
+                "persentase": 0.0,
+                "pinjaman_skor": 0,
+                "pinjaman_final": 0,
+                "maks_kemampuan": maks_kemampuan,
+                "batas_cicilan": batas_cicilan,
+                "total_bunga": 0,
+                "total_bayar": 0,
+                "dana_talangan": 0,
+                "label_angsuran": "Rp0",
+                "cicilan_baru_bulanan": 0,
+                "alasan_kapasitas": False,
+                "keterbatasan_kapasitas": False,
+            }
 
         pinjaman_skor = round(self.permintaan_pinjaman * persentase)
         pinjaman_final = min(pinjaman_skor, maks_kemampuan)
 
         if pinjaman_final <= 0:
-            return (
-                f"Total Skor: {skor:.2f}/100 ({kategori}) -> Namun cicilan eksisting sudah mencapai/melebihi "
-                f"batas aman 40% pendapatan (Rp{self.batas_cicilan_maksimal():,}).\n"
-                f"Jumlah pinjaman disetujui: Rp0"
-            )
-
-        catatan_kapasitas = ""
-        if pinjaman_skor > maks_kemampuan:
-            catatan_kapasitas = (
-                f"\nCatatan DTI: Plafon disesuaikan dari Rp{pinjaman_skor:,} menjadi "
-                f"Rp{pinjaman_final:,} agar total cicilan tidak melebihi 40% pendapatan."
-            )
+            return {
+                "skor": skor,
+                "kategori": kategori,
+                "status": "Kapasitas cicilan tidak mencukupi",
+                "persentase": persentase,
+                "pinjaman_skor": pinjaman_skor,
+                "pinjaman_final": 0,
+                "maks_kemampuan": maks_kemampuan,
+                "batas_cicilan": batas_cicilan,
+                "total_bunga": 0,
+                "total_bayar": 0,
+                "dana_talangan": 0,
+                "label_angsuran": "Rp0",
+                "cicilan_baru_bulanan": 0,
+                "alasan_kapasitas": False,
+                "keterbatasan_kapasitas": True,
+            }
 
         total_bunga = round(pinjaman_final * self.bunga_bulanan)
         total_bayar = pinjaman_final + total_bunga
         dana_talangan = round(pinjaman_final * 0.10)
 
+        return {
+            "skor": skor,
+            "kategori": kategori,
+            "status": status,
+            "persentase": persentase,
+            "pinjaman_skor": pinjaman_skor,
+            "pinjaman_final": pinjaman_final,
+            "maks_kemampuan": maks_kemampuan,
+            "batas_cicilan": batas_cicilan,
+            "total_bunga": total_bunga,
+            "total_bayar": total_bayar,
+            "dana_talangan": dana_talangan,
+            "label_angsuran": self._format_angsuran(total_bayar),
+            "cicilan_baru_bulanan": total_bayar,
+            "alasan_kapasitas": pinjaman_skor > maks_kemampuan,
+            "keterbatasan_kapasitas": False,
+        }
+
+    def keputusan_pinjaman(self):
+        """Memformat hasil hitung_hasil() menjadi teks untuk CLI."""
+        hasil = self.hitung_hasil()
+        skor = hasil["skor"]
+
+        if hasil["kategori"] == "Tidak Layak":
+            return (
+                f"Total Skor: {skor:.2f}/100 (Tidak Layak) -> Pinjaman ditolak.\n"
+                f"Jumlah pinjaman disetujui: Rp0"
+            )
+
+        if hasil["keterbatasan_kapasitas"]:
+            return (
+                f"Total Skor: {skor:.2f}/100 ({hasil['kategori']}) -> Namun cicilan eksisting sudah mencapai/melebihi "
+                f"batas aman 40% pendapatan (Rp{hasil['batas_cicilan']:,}).\n"
+                f"Jumlah pinjaman disetujui: Rp0"
+            )
+
+        catatan_kapasitas = ""
+        if hasil["alasan_kapasitas"]:
+            catatan_kapasitas = (
+                f"\nCatatan DTI: Plafon disesuaikan dari Rp{hasil['pinjaman_skor']:,} menjadi "
+                f"Rp{hasil['pinjaman_final']:,} agar total cicilan tidak melebihi 40% pendapatan."
+            )
+
         return (
-            f"Total Skor: {skor:.2f}/100 ({kategori}) -> {status}.{catatan_kapasitas}\n"
-            f"- Jumlah Pinjaman Disetujui : Rp{pinjaman_final:,}\n"
-            f"- Bunga ({self.bunga_bulanan * 100:.0f}%/bulan)          : Rp{total_bunga:,}\n"
-            f"- Total Pengembalian         : Rp{total_bayar:,}\n"
-            f"- Estimasi Angsuran          : {self._format_angsuran(total_bayar)}\n"
-            f"- Dana Talangan/Jaminan (10%): Rp{dana_talangan:,}"
+            f"Total Skor: {skor:.2f}/100 ({hasil['kategori']}) -> {hasil['status']}.{catatan_kapasitas}\n"
+            f"- Jumlah Pinjaman Disetujui : Rp{hasil['pinjaman_final']:,}\n"
+            f"- Bunga ({self.bunga_bulanan * 100:.0f}%/bulan)          : Rp{hasil['total_bunga']:,}\n"
+            f"- Total Pengembalian         : Rp{hasil['total_bayar']:,}\n"
+            f"- Estimasi Angsuran          : {hasil['label_angsuran']}\n"
+            f"- Dana Talangan/Jaminan (10%): Rp{hasil['dana_talangan']:,}"
         )
 
     def ringkasan_data(self):
