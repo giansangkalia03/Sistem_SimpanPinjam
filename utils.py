@@ -14,6 +14,20 @@ def parse_rupiah(raw_value, field_name="Nilai", allow_zero=True):
     return round(nilai)
 
 
+def parse_persen_bulanan(raw_value, field_name="Bunga"):
+    """Mengubah persen bilangan bulat menjadi desimal. Contoh: '7' -> 0.07."""
+    cleaned = str(raw_value).replace(",", ".").strip()
+    if not cleaned:
+        raise ValueError(f"{field_name} harus diisi.")
+    try:
+        nilai = int(cleaned)
+    except ValueError:
+        raise ValueError(f"{field_name} harus bilangan bulat, contoh: 7.") from None
+    if nilai < 0:
+        raise ValueError(f"{field_name} tidak boleh negatif.")
+    return round(nilai / 100, 4)
+
+
 def input_angka_valid(prompt, min_val=0.0, allow_zero=True):
     """Meminta input numerik dengan validasi batas minimum."""
     while True:

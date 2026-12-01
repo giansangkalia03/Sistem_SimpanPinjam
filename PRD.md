@@ -60,7 +60,7 @@ Data nasabah hanya hidup selama sesi aplikasi berjalan.
 - Pendapatan bulanan, wajib lebih dari 0.
 - Cicilan utang bulanan eksisting, boleh 0.
 - Permintaan pinjaman, wajib lebih dari 0.
-- Bunga bulanan: 5%, 10%, 15% default, atau 20%.
+- Bunga bulanan: 5%, 10%, 15% default, atau 20%. Bisa diisi manual sebagai bilangan bulat persen, misal 7 → 0.07. Desimal ditolak.
 - Opsi angsuran: harian, mingguan default, atau bulanan.
 - Riwayat pembayaran: 50, 30, atau 10 poin.
 - Stabilitas pekerjaan: 15, 10, atau 5 poin.

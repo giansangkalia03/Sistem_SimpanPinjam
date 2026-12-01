@@ -3,7 +3,7 @@
 import unittest
 
 from evaluasi import hitung_skor_rasio_utang
-from utils import parse_rupiah
+from utils import parse_persen_bulanan, parse_rupiah
 
 
 class TestBatasDTI(unittest.TestCase):
@@ -66,6 +66,33 @@ class TestParserRupiah(unittest.TestCase):
     def test_huruf_ditolak(self):
         with self.assertRaises(ValueError):
             parse_rupiah("abc")
+
+
+class TestPersenBulanan(unittest.TestCase):
+    def test_bulat_7(self):
+        self.assertEqual(parse_persen_bulanan("7"), 0.07)
+
+    def test_bulat_20(self):
+        self.assertEqual(parse_persen_bulanan("20"), 0.20)
+
+    def test_nol_diterima(self):
+        self.assertEqual(parse_persen_bulanan("0"), 0.0)
+
+    def test_desimal_ditolak(self):
+        with self.assertRaises(ValueError):
+            parse_persen_bulanan("7.5")
+
+    def test_huruf_ditolak(self):
+        with self.assertRaises(ValueError):
+            parse_persen_bulanan("abc")
+
+    def test_negatif_ditolak(self):
+        with self.assertRaises(ValueError):
+            parse_persen_bulanan("-5")
+
+    def test_kosong_ditolak(self):
+        with self.assertRaises(ValueError):
+            parse_persen_bulanan("")
 
 
 if __name__ == "__main__":

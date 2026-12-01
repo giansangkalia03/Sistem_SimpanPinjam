@@ -1,5 +1,5 @@
 from kredit import Kredit
-from utils import input_angka_valid, pilih_opsi
+from utils import input_angka_valid, parse_persen_bulanan, pilih_opsi
 
 
 def evaluasi_riwayat_pembayaran():
@@ -63,6 +63,10 @@ def pilih_skema_bunga_dan_angsuran():
     pilihan_bunga = input("Pilih bunga (1/2/3/4, default 3): ").strip()
     bunga_map = {"1": 0.05, "2": 0.10, "3": 0.15, "4": 0.20}
     bunga = bunga_map.get(pilihan_bunga, 0.15)
+
+    manual = input("Bunga lain dalam persen bulat (kosong = pakai pilihan di atas): ").strip()
+    if manual:
+        bunga = parse_persen_bulanan(manual, "Bunga manual")
 
     print("\nOpsi Pembayaran Angsuran:")
     print("1. Harian (30 hari)")

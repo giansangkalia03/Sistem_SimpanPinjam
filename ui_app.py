@@ -3,7 +3,7 @@ from tkinter import messagebox, ttk
 
 from evaluasi import hitung_skor_rasio_utang
 from kredit import Kredit
-from utils import parse_rupiah
+from utils import parse_persen_bulanan, parse_rupiah
 
 
 RIWAYAT_OPTIONS = {
@@ -211,6 +211,9 @@ class AplikasiKredit(tk.Tk):
         self.entry_permintaan = PlaceholderEntry(
             form_grid, placeholder="Contoh: 2.000.000", font=("Segoe UI", 9)
         )
+        self.entry_bunga_manual = PlaceholderEntry(
+            form_grid, placeholder="Opsional, contoh: 7", font=("Segoe UI", 9)
+        )
 
         fields = [
             ("Nama Peminjam", self.entry_nama),
@@ -221,6 +224,7 @@ class AplikasiKredit(tk.Tk):
                 "Bunga Pinjaman",
                 ttk.Combobox(form_grid, textvariable=self.var_bunga, values=list(BUNGA_OPTIONS.keys()), state="readonly"),
             ),
+            ("Bunga Lain (%) - opsional", self.entry_bunga_manual),
             (
                 "Cara Bayar Cicilan",
                 ttk.Combobox(
@@ -344,11 +348,14 @@ class AplikasiKredit(tk.Tk):
             permintaan = parse_rupiah(
                 self.entry_permintaan.get_value(), "Jumlah Uang yang Ingin Dipinjam", allow_zero=False
             )
+            bunga = BUNGA_OPTIONS[self.var_bunga.get()]
+            bunga_manual = self.entry_bunga_manual.get_value().strip()
+            if bunga_manual:
+                bunga = parse_persen_bulanan(bunga_manual, "Bunga Lain")
         except ValueError as err:
             messagebox.showerror("Periksa Data Input", str(err))
             return
 
-        bunga = BUNGA_OPTIONS[self.var_bunga.get()]
         opsi_angsuran = ANGSURAN_OPTIONS[self.var_angsuran.get()]
         skor_riwayat = RIWAYAT_OPTIONS[self.var_riwayat.get()]
         skor_stabilitas = STABILITAS_OPTIONS[self.var_stabilitas.get()]
@@ -527,6 +534,7 @@ class AplikasiKredit(tk.Tk):
         self.entry_pendapatan.reset()
         self.entry_cicilan.reset()
         self.entry_permintaan.reset()
+        self.entry_bunga_manual.reset()
         self.var_bunga.set("15% per bulan (Standar)")
         self.var_angsuran.set("Setiap Minggu (4 minggu)")
         self.var_riwayat.set(list(RIWAYAT_OPTIONS.keys())[0])
