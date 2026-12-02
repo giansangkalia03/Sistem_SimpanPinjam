@@ -64,14 +64,20 @@ def pilih_skema_bunga_dan_angsuran():
     bunga_map = {"1": 0.05, "2": 0.10, "3": 0.15, "4": 0.20}
     bunga = bunga_map.get(pilihan_bunga, 0.15)
 
-    manual = input("Bunga lain dalam persen bulat (kosong = pakai pilihan di atas): ").strip()
-    if manual:
-        bunga = parse_persen_bulanan(manual, "Bunga manual")
+    while True:
+        manual = input("Bunga lain (bilangan bulat 0-100, kosong = pakai pilihan di atas): ").strip()
+        if not manual:
+            break
+        try:
+            bunga = parse_persen_bulanan(manual, "Bunga manual")
+            break
+        except ValueError as err:
+            print(str(err))
 
     print("\nOpsi Pembayaran Angsuran:")
-    print("1. Harian (30 hari)")
-    print("2. Mingguan (4 minggu)")
-    print("3. Bulanan (1 bulan)")
+    print("1. Harian - 30 kali bayar")
+    print("2. Mingguan - 4 kali bayar")
+    print("3. Bulanan - 1 kali bayar")
     pilihan_angsuran = input("Pilih opsi angsuran (1/2/3, default 2): ").strip()
     opsi_map = {"1": "harian", "2": "mingguan", "3": "bulanan"}
     return bunga, opsi_map.get(pilihan_angsuran, "mingguan")

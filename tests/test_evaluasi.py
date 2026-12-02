@@ -75,6 +75,13 @@ class TestPersenBulanan(unittest.TestCase):
     def test_bulat_20(self):
         self.assertEqual(parse_persen_bulanan("20"), 0.20)
 
+    def test_batas_seratus_diterima(self):
+        self.assertEqual(parse_persen_bulanan("100"), 1.0)
+
+    def test_di_atas_seratus_ditolak(self):
+        with self.assertRaises(ValueError):
+            parse_persen_bulanan("101")
+
     def test_nol_diterima(self):
         self.assertEqual(parse_persen_bulanan("0"), 0.0)
 

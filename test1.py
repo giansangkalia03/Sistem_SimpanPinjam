@@ -1,7 +1,6 @@
 import sys
 
 from evaluasi import input_data_kredit
-from ui_app import jalankan_aplikasi
 
 
 def main_cli():
@@ -23,4 +22,6 @@ if __name__ == "__main__":
     if "--cli" in sys.argv:
         main_cli()
     else:
+        from ui_app import jalankan_aplikasi
+
         jalankan_aplikasi()

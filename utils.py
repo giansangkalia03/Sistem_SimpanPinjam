@@ -15,7 +15,7 @@ def parse_rupiah(raw_value, field_name="Nilai", allow_zero=True):
 
 
 def parse_persen_bulanan(raw_value, field_name="Bunga"):
-    """Mengubah persen bilangan bulat menjadi desimal. Contoh: '7' -> 0.07."""
+    """Mengubah persen bulat 0-100 menjadi desimal. Contoh: '7' -> 0.07."""
     cleaned = str(raw_value).replace(",", ".").strip()
     if not cleaned:
         raise ValueError(f"{field_name} harus diisi.")
@@ -25,6 +25,8 @@ def parse_persen_bulanan(raw_value, field_name="Bunga"):
         raise ValueError(f"{field_name} harus bilangan bulat, contoh: 7.") from None
     if nilai < 0:
         raise ValueError(f"{field_name} tidak boleh negatif.")
+    if nilai > 100:
+        raise ValueError(f"{field_name} maksimal 100%.")
     return round(nilai / 100, 4)
 
 

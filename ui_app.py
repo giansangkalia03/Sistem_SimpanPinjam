@@ -32,9 +32,9 @@ BUNGA_OPTIONS = {
 }
 
 ANGSURAN_OPTIONS = {
-    "Setiap Hari (30 hari)": "harian",
-    "Setiap Minggu (4 minggu)": "mingguan",
-    "Sekali Sebulan (1 bulan)": "bulanan",
+    "Harian - 30 kali bayar": "harian",
+    "Mingguan - 4 kali bayar": "mingguan",
+    "Bulanan - 1 kali bayar": "bulanan",
 }
 
 
@@ -194,7 +194,7 @@ class AplikasiKredit(tk.Tk):
         form_grid.columnconfigure(1, weight=1)
 
         self.var_bunga = tk.StringVar(value="15% per bulan (Standar)")
-        self.var_angsuran = tk.StringVar(value="Setiap Minggu (4 minggu)")
+        self.var_angsuran = tk.StringVar(value="Mingguan - 4 kali bayar")
         self.var_riwayat = tk.StringVar(value=list(RIWAYAT_OPTIONS.keys())[0])
         self.var_stabilitas = tk.StringVar(value=list(STABILITAS_OPTIONS.keys())[0])
         self.var_kontak = tk.StringVar(value=list(KONTAK_OPTIONS.keys())[0])
@@ -536,7 +536,7 @@ class AplikasiKredit(tk.Tk):
         self.entry_permintaan.reset()
         self.entry_bunga_manual.reset()
         self.var_bunga.set("15% per bulan (Standar)")
-        self.var_angsuran.set("Setiap Minggu (4 minggu)")
+        self.var_angsuran.set("Mingguan - 4 kali bayar")
         self.var_riwayat.set(list(RIWAYAT_OPTIONS.keys())[0])
         self.var_stabilitas.set(list(STABILITAS_OPTIONS.keys())[0])
         self.var_kontak.set(list(KONTAK_OPTIONS.keys())[0])
