@@ -30,6 +30,7 @@ BUNGA_OPTIONS = {
     "15% per bulan (Standar)": 0.15,
     "20% per bulan": 0.20,
 }
+BUNGA_KOSONG = "(Kosong - isi manual di bawah)"
 
 ANGSURAN_OPTIONS = {
     "Harian - 30 kali bayar": "harian",
@@ -193,7 +194,7 @@ class AplikasiKredit(tk.Tk):
         form_grid.pack(fill="both", expand=True)
         form_grid.columnconfigure(1, weight=1)
 
-        self.var_bunga = tk.StringVar(value="15% per bulan (Standar)")
+        self.var_bunga = tk.StringVar(value=BUNGA_KOSONG)
         self.var_angsuran = tk.StringVar(value="Mingguan - 4 kali bayar")
         self.var_riwayat = tk.StringVar(value=list(RIWAYAT_OPTIONS.keys())[0])
         self.var_stabilitas = tk.StringVar(value=list(STABILITAS_OPTIONS.keys())[0])
@@ -212,7 +213,7 @@ class AplikasiKredit(tk.Tk):
             form_grid, placeholder="Contoh: 2.000.000", font=("Segoe UI", 9)
         )
         self.entry_bunga_manual = PlaceholderEntry(
-            form_grid, placeholder="Opsional, contoh: 7", font=("Segoe UI", 9)
+            form_grid, placeholder="Wajib jika dropdown kosong, contoh: 7", font=("Segoe UI", 9)
         )
 
         fields = [
@@ -222,9 +223,14 @@ class AplikasiKredit(tk.Tk):
             ("Jumlah Pinjaman (Rp)", self.entry_permintaan),
             (
                 "Bunga Pinjaman",
-                ttk.Combobox(form_grid, textvariable=self.var_bunga, values=list(BUNGA_OPTIONS.keys()), state="readonly"),
+                ttk.Combobox(
+                    form_grid,
+                    textvariable=self.var_bunga,
+                    values=[BUNGA_KOSONG] + list(BUNGA_OPTIONS.keys()),
+                    state="readonly",
+                ),
             ),
-            ("Bunga Lain (%) - opsional", self.entry_bunga_manual),
+            ("Bunga Lain (%) - isi jika kosong", self.entry_bunga_manual),
             (
                 "Cara Bayar Cicilan",
                 ttk.Combobox(
@@ -256,6 +262,15 @@ class AplikasiKredit(tk.Tk):
                 row=idx, column=0, sticky="w", pady=5, padx=(0, 10)
             )
             widget.grid(row=idx, column=1, sticky="ew", pady=5)
+
+        self.var_bunga.trace_add("write", self._sync_kolom_bunga_manual)
+
+    def _sync_kolom_bunga_manual(self, *_args):
+        """Kolom manual aktif hanya saat dropdown bunga dikosongkan."""
+        self.entry_bunga_manual.configure(state="normal")
+        if self.var_bunga.get() != BUNGA_KOSONG:
+            self.entry_bunga_manual.reset()
+            self.entry_bunga_manual.configure(state="disabled")
 
     def _build_result_panel(self, parent):
         right = ttk.Frame(parent)
@@ -348,10 +363,16 @@ class AplikasiKredit(tk.Tk):
             permintaan = parse_rupiah(
                 self.entry_permintaan.get_value(), "Jumlah Uang yang Ingin Dipinjam", allow_zero=False
             )
-            bunga = BUNGA_OPTIONS[self.var_bunga.get()]
-            bunga_manual = self.entry_bunga_manual.get_value().strip()
-            if bunga_manual:
+            pilihan_bunga = self.var_bunga.get()
+            if pilihan_bunga == BUNGA_KOSONG:
+                bunga_manual = self.entry_bunga_manual.get_value().strip()
+                if not bunga_manual:
+                    raise ValueError("Pilih bunga atau isi kolom Bunga Lain (0-100).")
                 bunga = parse_persen_bulanan(bunga_manual, "Bunga Lain")
+            else:
+                bunga = BUNGA_OPTIONS.get(pilihan_bunga)
+                if bunga is None:
+                    raise ValueError("Pilihan bunga tidak valid.")
         except ValueError as err:
             messagebox.showerror("Periksa Data Input", str(err))
             return
@@ -534,8 +555,9 @@ class AplikasiKredit(tk.Tk):
         self.entry_pendapatan.reset()
         self.entry_cicilan.reset()
         self.entry_permintaan.reset()
+        self.entry_bunga_manual.configure(state="normal")
         self.entry_bunga_manual.reset()
-        self.var_bunga.set("15% per bulan (Standar)")
+        self.var_bunga.set(BUNGA_KOSONG)
         self.var_angsuran.set("Mingguan - 4 kali bayar")
         self.var_riwayat.set(list(RIWAYAT_OPTIONS.keys())[0])
         self.var_stabilitas.set(list(STABILITAS_OPTIONS.keys())[0])

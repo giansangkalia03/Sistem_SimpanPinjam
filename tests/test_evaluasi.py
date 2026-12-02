@@ -1,8 +1,9 @@
 """Unit test untuk batas DTI dan parser rupiah."""
 
 import unittest
+from unittest.mock import patch
 
-from evaluasi import hitung_skor_rasio_utang
+from evaluasi import hitung_skor_rasio_utang, pilih_skema_bunga_dan_angsuran
 from utils import parse_persen_bulanan, parse_rupiah
 
 
@@ -100,6 +101,34 @@ class TestPersenBulanan(unittest.TestCase):
     def test_kosong_ditolak(self):
         with self.assertRaises(ValueError):
             parse_persen_bulanan("")
+
+
+class TestSkemaBunga(unittest.TestCase):
+    """Satu sumber bunga: preset ATAU manual, tidak keduanya."""
+
+    def test_preset_tanpa_input_manual(self):
+        with patch("builtins.input", side_effect=["3", "2"]), patch("builtins.print"):
+            bunga, opsi = pilih_skema_bunga_dan_angsuran()
+        self.assertEqual(bunga, 0.15)
+        self.assertEqual(opsi, "mingguan")
+
+    def test_kosong_meminta_bunga_manual(self):
+        with patch("builtins.input", side_effect=["5", "7", "3"]), patch("builtins.print"):
+            bunga, opsi = pilih_skema_bunga_dan_angsuran()
+        self.assertEqual(bunga, 0.07)
+        self.assertEqual(opsi, "bulanan")
+
+    def test_input_kosong_meminta_bunga_manual(self):
+        with patch("builtins.input", side_effect=["", "20", "1"]), patch("builtins.print"):
+            bunga, opsi = pilih_skema_bunga_dan_angsuran()
+        self.assertEqual(bunga, 0.20)
+        self.assertEqual(opsi, "harian")
+
+    def test_manual_invalid_diulang(self):
+        with patch("builtins.input", side_effect=["5", "101", "7", "2"]), patch("builtins.print"):
+            bunga, opsi = pilih_skema_bunga_dan_angsuran()
+        self.assertEqual(bunga, 0.07)
+        self.assertEqual(opsi, "mingguan")
 
 
 if __name__ == "__main__":
