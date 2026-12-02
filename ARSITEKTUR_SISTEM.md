@@ -29,7 +29,7 @@ flowchart LR
 
 ### A. Lapisan Input & Utilitas ([utils.py](utils.py) & [evaluasi.py](evaluasi.py))
 - `input_angka_valid()` & `pilih_opsi()` di [utils.py](utils.py): validasi input numerik serta helper menu kategori berbobot.
-- `input_data_kredit()` & `pilih_skema_bunga_dan_angsuran()` di [evaluasi.py](evaluasi.py): mengumpulkan data finansial, pilihan bunga (`5%`/`10%`/`15%`/`20%`) atau bunga manual bilangan bulat 0-100, dan frekuensi angsuran (`harian`/`mingguan`/`bulanan` = 30/4/1 kali bayar). `parse_persen_bulanan()` di [utils.py](utils.py) mengubah persen bulat menjadi desimal.
+- `input_data_kredit()` & `pilih_skema_bunga_dan_angsuran()` di [evaluasi.py](evaluasi.py): mengumpulkan data finansial, pilihan bunga preset (`5%`/`10%`/`15%`/`20%`) **atau** bunga manual bilangan bulat 0-100 lewat opsi kosong, dan frekuensi angsuran (`harian`/`mingguan`/`bulanan` = 30/4/1 kali bayar). `parse_persen_bulanan()` di [utils.py](utils.py) mengubah persen bulat menjadi desimal.
 - Evaluator faktor risiko di [evaluasi.py](evaluasi.py):
   - `evaluasi_riwayat_pembayaran()` (bobot **50%**)
   - `hitung_skor_rasio_utang()` (bobot **30%**)
