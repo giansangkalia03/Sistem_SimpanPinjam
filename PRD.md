@@ -60,8 +60,8 @@ Data nasabah hanya hidup selama sesi aplikasi berjalan.
 - Pendapatan bulanan, wajib lebih dari 0.
 - Cicilan utang bulanan eksisting, boleh 0.
 - Permintaan pinjaman, wajib lebih dari 0.
-- Bunga bulanan: 5%, 10%, 15% default, atau 20%. Bisa diisi manual sebagai bilangan bulat persen, misal 7 → 0.07. Desimal ditolak.
-- Opsi angsuran: harian, mingguan default, atau bulanan.
+- Bunga bulanan: 5%, 10%, 15% default, atau 20%. Bisa diisi manual sebagai bilangan bulat persen 0-100, misal 7 → 0.07. Desimal dan nilai di atas 100 ditolak.
+- Opsi angsuran: harian (30 kali bayar), mingguan default (4 kali bayar), atau bulanan (1 kali bayar).
 - Riwayat pembayaran: 50, 30, atau 10 poin.
 - Stabilitas pekerjaan: 15, 10, atau 5 poin.
 - Validasi kontak: 5, 3, atau 0 poin.
@@ -138,8 +138,9 @@ CLI (`test1.py --cli`):
 | N1-N4 | Implemented | Tanpa pihak ketiga, tautan relatif. |
 | N5 | Implemented | `scripts/verify_links.py`. |
 | N6 | Implemented | Struktur file sesuai. |
-
-Belum ada: pengujian otomatis untuk logika bisnis, GitHub Actions, LICENSE.
+| T1 | Implemented | 40 unit test di `tests/`, dijalankan dengan `python -m unittest discover -s tests -v`. |
+| T2 | Implemented | `.github/workflows/check.yml` menjalankan verifier dan unit test. |
+| T3 | Implemented | Lisensi MIT di `LICENSE`. |
 
 ## 10. Asumsi
 
@@ -154,8 +155,8 @@ Belum ada: pengujian otomatis untuk logika bisnis, GitHub Actions, LICENSE.
 | :--- | :--- | :--- |
 | Dokumentasi tidak sinkron dengan kode | Pembaca salah paham | PRD ini jadi sumber kebenaran; jalankan `verify_links.py`. |
 | Salinan folder ganda | Edit tertinggal | Tentukan clone GitHub sebagai satu source of truth. |
-| Tanpa pengujian unit | Regresi logika skor | Tambah test untuk batas 70, 85, dan DTI 40%. |
-| Tanpa LICENSE | Hak pakai tidak jelas | Tambah file LICENSE. |
+| Regresi logika skor | Keputusan pinjaman salah | 40 unit test di `tests/` menguji batas 70, 85, DTI 40%, dan bunga 0-100, dijalankan di `.github/workflows/check.yml`. |
+| Hak pakai tidak jelas | Pengguna ragu memakai kode | Lisensi MIT tercantum di `LICENSE`. |
 
 ## 12. Roadmap
 

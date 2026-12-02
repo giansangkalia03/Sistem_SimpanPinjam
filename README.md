@@ -10,7 +10,7 @@ Sistem ini tidak terhubung ke BI Checking. Skor dihitung dari input yang dimasuk
 
 - Skor kelayakan 0-100: riwayat pembayaran (50), rasio utang (30), stabilitas pekerjaan (15), validasi kontak (5).
 - Batas cicilan aman 40% dari pendapatan bulanan.
-- Simulasi bunga 5% / 10% / 15% (standar) / 20% per bulan. Bisa juga isi bunga lain dengan bilangan bulat, misal `7`. Angsuran harian / mingguan / bulanan.
+- Simulasi bunga 5% / 10% / 15% (standar) / 20% per bulan. Bisa juga isi bunga lain dengan bilangan bulat 0-100, misal `7` (desimal dan nilai di atas 100 ditolak). Angsuran harian (30 kali bayar) / mingguan (4 kali bayar) / bulanan (1 kali bayar).
 - Dana talangan / jaminan 10% dari pinjaman.
 - Grafik pembagian gaji dan grafik penilaian 4 aspek.
 
